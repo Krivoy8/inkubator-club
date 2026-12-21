@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИнкубатоР — киберклуб в Киселёвске · 10 ПК, PS5, ретро</title>
+<meta name="description" content="Киберклуб «ИнкубатоР» в Киселёвске: 10 игровых ПК на RTX 5060, PlayStation 5, ретро-приставки и киберспортивная секция по CS2 и World of Tanks. Ул. 50 лет города, 29а, вход в подвал. Круглосуточно. ПК от 110 ₽/час.">
+<meta property="og:title" content="ИнкубатоР — киберклуб в Киселёвске">
+<meta property="og:description" content="10 игровых ПК на RTX 5060, PlayStation 5 с мягким диваном, ретро-приставки и киберспортивная секция. Ул. 50 лет города, 29а. Круглосуточно. От 110 ₽/час.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://krivoy8.github.io/inkubator-club/">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#070606">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23ff3b2f'/%3E%3Cpath d='M15 20l12 12-12 12M34 44h16' fill='none' stroke='%23160302' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css?v=20261221a">
+<script>document.documentElement.className += " js";</script>
+<noscript><style>.anim{opacity:1!important;transform:none!important}.intro{display:none!important}body.intro-lock{overflow:auto!important}</style></noscript>
+</head>
+<body>
+
+<!-- ИНТРО (первый заход за сессию) -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__mask"><span class="intro__word" id="introWord" data-text="ИНКУБАТОР">ИНКУБАТОР</span></div>
+  <div class="intro__bar"><i></i></div>
+  <div class="intro__meta mono"><span>загрузка системы</span><span class="intro__num">000</span></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ХЕДЕР -->
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="#top" aria-label="ИнкубатоР — на главную">
+      <svg class="brand__mark" width="27" height="25" viewBox="0 0 27 25" fill="none" aria-hidden="true"><rect x="1.2" y="1.2" width="24.6" height="16.6" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path class="brand__prompt" d="M7.4 6.2l3.9 3.3-3.9 3.3M13.8 12.8h5.2" stroke-width="1.9"/><path d="M9 23.6h9M13.5 18.2v5.4" stroke="currentColor" stroke-width="1.8"/></svg>
+      ИнкубатоР<small>Киселёвск</small>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#about">О клубе</a>
+      <a href="#zones">Зоны</a>
+      <a href="#kit">Железо</a>
+      <a href="#prices">Цены</a>
+      <a href="#promo">Движ</a>
+      <a href="#booking">Связь</a>
+    </nav>
+    <div class="head-right">
+      <span class="live" id="live"><i></i><b data-live>Открыто</b></span>
+      <a class="btn btn--accent" href="#booking">Забронировать
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+      </a>
+      <button class="menu-btn" id="menuOpen" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
+        <i aria-hidden="true"><b></b><b></b><b></b></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__head">
+    <span class="label">Меню</span>
+    <button class="menu__close" id="menuClose">закрыть ✕</button>
+  </div>
+
+  <nav class="menu__links">
+    <a href="#about"><span class="label">01</span>О клубе</a>
+    <a href="#zones"><span class="label">02</span>Зоны</a>
+    <a href="#kit"><span class="label">03</span>Железо</a>
+    <a href="#prices"><span class="label">04</span>Цены</a>
+    <a href="#promo"><span class="label">05</span>Движ</a>
+    <a href="#booking"><span class="label">06</span>Связь</a>
+  </nav>
+
+  <div class="menu__info">
+    <div class="menu__block">
+      <span class="label">Связь</span>
+      <a href="tel:+79515806614">+7 951 580-66-14 · Антон</a>
+      <a href="tel:+79511837248">+7 951 183-72-48 · администратор</a>
+      <a href="https://vk.ru/cyberinkubator" rel="noopener" target="_blank">Сообщество в ВК</a>
+    </div>
+    <div class="menu__block">
+      <span class="label">Клуб</span>
+      <p>Киселёвск, ул. 50 лет города, 29а</p>
+      <p>здание библиотеки, вход в подвал · 24/7</p>
+    </div>
+  </div>
+
+  <a class="btn btn--accent menu__cta" href="#booking">Забронировать
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+  </a>
+</div>
+
+<main id="top">
+
+  <!-- HERO: слово, чипы и фото зала, раскрывающееся порталом на скролле -->
+  <section class="hero hero--anim" id="hero">
+    <div class="hero__stage" id="stage">
+      <div class="hero__pin" id="heroPin">
+        <div class="hero__hatch" aria-hidden="true"></div>
+        <div class="hero__photo" data-cap="общий зал · 10 ПК" aria-hidden="true"></div>
+        <div class="hero__ring" aria-hidden="true"></div>
+        <div class="hero__veil" aria-hidden="true"></div>
+
+        <div class="hero__kicker">
+          <span class="label">Киселёвск · ул. 50 лет города, 29а</span>
+          <span class="label">работаем 24/7</span>
+          <span class="label accent">● 10 ПК · PS5 · ретро</span>
+        </div>
+
+        <div class="hero__chips" aria-hidden="true">
+          <span class="hchip accent" style="--x:62%;--y:17%;--r:-2deg;--t:.08;--px:.7">от 110 ₽/час</span>
+          <span class="hchip" style="--x:11%;--y:25%;--r:-3deg;--t:.14;--px:1.1">10 ПК на RTX 5060</span>
+          <span class="hchip" style="--x:88%;--y:23%;--r:2.5deg;--t:.2;--px:.9">PlayStation 5</span>
+          <span class="hchip" style="--x:13%;--y:72%;--r:3deg;--t:.27;--px:1.3">ретро-приставки</span>
+          <span class="hchip" style="--x:91%;--y:70%;--r:-2deg;--t:.33;--px:1">GTA 6</span>
+          <span class="hchip" style="--x:16%;--y:84%;--r:-4deg;--t:.4;--px:.85">CS2 · World of Tanks</span>
+          <span class="hchip" style="--x:84%;--y:85%;--r:3deg;--t:.46;--px:1.15">аренда всего клуба</span>
+        </div>
+
+        <div class="hero__center">
+          <h1 class="hero__word" data-text="ИНКУБАТОР" aria-label="ИНКУБАТОР"><span class="hero__word-in"><span class="hw" style="--sx:-46px;--sy:22px;--sr:-3.2deg">И</span><span class="hw" style="--sx:-34px;--sy:-14px;--sr:2.2deg">Н</span><span class="hw" style="--sx:-22px;--sy:16px;--sr:-1.6deg">К</span><span class="hw" style="--sx:-11px;--sy:-12px;--sr:1deg">У</span><span class="hw" style="--sx:0px;--sy:8px;--sr:0deg">Б</span><span class="hw" style="--sx:11px;--sy:-12px;--sr:-1deg">А</span><span class="hw" style="--sx:22px;--sy:16px;--sr:1.6deg">Т</span><span class="hw" style="--sx:34px;--sy:-14px;--sr:-2.2deg">О</span><span class="hw" style="--sx:46px;--sy:22px;--sr:3.2deg">Р</span></span><span class="hero__scan" aria-hidden="true"></span></h1>
+          <span class="hero__sub">пора вылупляться</span>
+        </div>
+
+        <div class="hero__cap" aria-hidden="true"><span>общий зал · 10 игровых ПК</span></div>
+        <div class="hero__hint"><span class="label">скролль</span><i></i></div>
+        <span class="hero__credit" aria-hidden="true">фото · клуб «ИнкубатоР», сообщество ВК</span>
+      </div>
+    </div>
+
+    <div class="wrap hero__lower">
+      <div class="hero__lead anim" style="--d:.1s">
+        <p><strong>10 игровых ПК</strong> на Intel Core i7-13620H и GeForce RTX 5060, PlayStation 5 с мягким диваном и полка ретро-приставок — всё в одном зале на Красном Камне.</p>
+        <p>По будням до 18:00 час на ПК стоит 110 ₽, а пакет на пять часов — 460 ₽. Работаем круглосуточно: компаниям от четырёх человек ночью нужно забронировать места заранее.</p>
+      </div>
+
+      <div class="hero__stats anim" style="--d:.18s">
+        <div class="stat"><span class="n">10</span><span class="t">игровых ПК на RTX 5060</span></div>
+        <div class="stat"><span class="n">PS5</span><span class="t">PlayStation 5 с подпиской и диваном</span></div>
+        <div class="stat"><span class="n">24/7</span><span class="t">работаем круглосуточно</span></div>
+        <div class="stat"><span class="n">110₽</span><span class="t">за час на ПК в будни до 18:00</span></div>
+      </div>
+
+      <div class="ticker anim" style="--d:.34s" aria-hidden="true">
+        <div class="ticker__track">
+          <span>10 ПК на RTX 5060 <b>✦</b> PlayStation 5 <b>✦</b> Ретро-приставки <b>✦</b> GTA 6 <b>✦</b> UFC 6 <b>✦</b> CS2 <b>✦</b> World of Tanks <b>✦</b> Аренда всего клуба <b>✦</b> Кофе на ресепшене <b>✦</b> от 110 ₽/час <b>✦</b> 24/7 <b>✦</b></span>
+          <span>10 ПК на RTX 5060 <b>✦</b> PlayStation 5 <b>✦</b> Ретро-приставки <b>✦</b> GTA 6 <b>✦</b> UFC 6 <b>✦</b> CS2 <b>✦</b> World of Tanks <b>✦</b> Аренда всего клуба <b>✦</b> Кофе на ресепшене <b>✦</b> от 110 ₽/час <b>✦</b> 24/7 <b>✦</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КЛУБ -->
+  <section id="about" class="wrap section-pad">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">01</span><span class="label">/ о клубе</span></div>
+        <h2>Киберклуб,<br>в который<br>возвращаются</h2>
+      </div>
+      <div>
+        <p class="desc">«ИнкубатоР» открылся 22 мая 2026 года на Красном Камне в Киселёвске — ул. 50 лет города, 29а, здание библиотеки, вход в подвал. Десять игровых ПК, PlayStation 5 с подпиской и ретро-приставки. Работаем круглосуточно.</p>
+      </div>
+    </div>
+
+    <div class="manifesto">
+      <div class="manifesto__aside reveal">
+        <div class="fact"><b>10</b><span class="label">игровых ПК в общем зале</span></div>
+        <div class="fact"><b>PS5</b><span class="label">с подпиской и мягким диваном</span></div>
+        <div class="fact"><b>284</b><span class="label">подписчика в сообществе ВК</span></div>
+        <p>На входе встречают администраторы, стоит ресепшен ручной работы и кофемашина — кофе за разумную цену. В зале есть всё для долгих каток: мощные ПК, периферия Hyper и туалет.</p>
+      </div>
+      <p class="manifesto__text reveal">
+        «ИнкубатоР» — не просто компьютерный клуб, а <em>место, где растут свои</em>. Здесь собирают команды на тренировки с наставником, рубятся в CS2 и World of Tanks, а между катками вспоминают, каково это — играть в Ultimate Mortal Kombat 3 на старых приставках.
+      </p>
+    </div>
+  </section>
+
+  <!-- ЗОНЫ -->
+  <section id="zones" class="wrap section-pad">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">02</span><span class="label">/ зоны</span></div>
+        <h2>Три зоны —<br>один вход</h2>
+      </div>
+      <div><p class="desc">Общий зал на десять ПК, консольная зона с PlayStation 5 и мягким диваном, ретро-уголок со старыми приставками. Выбирайте, где провести вечер, — или совмещайте всё за один заход.</p></div>
+    </div>
+
+    <div class="zones">
+      <article class="zone zone--a reveal">
+        <div class="zone__media">
+          <span class="tag mono">Зона 01 · ПК</span>
+          <img src="img/zone-hall.jpg?v=20261221a" width="1280" height="960" loading="lazy" alt="Общий зал киберклуба «ИнкубатоР»: ряд игровых ПК с RGB-подсветкой">
+        </div>
+        <div class="zone__body">
+          <h3>Общий зал</h3>
+          <p>Десять игровых ПК в большом просторном зале: процессор Intel Core i7-13620H, 16 ГБ DDR5 и видеокарта ASUS GeForce RTX 5060 в корпусе TUF GAMING. Периферия — Hyper, так что можно садиться и играть.</p>
+          <ul class="spec-list">
+            <li><span>Мест</span><span>10 игровых ПК</span></li>
+            <li><span>Процессор</span><span>Intel Core i7-13620H</span></li>
+            <li><span>Видеокарта</span><span>ASUS GeForce RTX 5060</span></li>
+            <li><span>Тариф</span><span>от 110 ₽/час в будни</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="zone zone--b reveal">
+        <div class="zone__media">
+          <span class="tag mono">Зона 02 · PS5</span>
+          <img src="img/zone-ps5.jpg?v=20261221a" width="1280" height="960" loading="lazy" alt="Консольная зона: телевизор с PlayStation 5 и мягкий диван для компании">
+        </div>
+        <div class="zone__body">
+          <h3>Консольная зона</h3>
+          <p>PlayStation 5 с подпиской на большом телевизоре и мягкий диван для всей компании. В картотеке — GTA 6 и UFC 6. На одну консоль — не больше пяти человек.</p>
+          <ul class="spec-list">
+            <li><span>Консоль</span><span>PlayStation 5</span></li>
+            <li><span>Компания</span><span>до 5 человек</span></li>
+            <li><span>В картотеке</span><span>GTA 6 · UFC 6</span></li>
+            <li><span>Тариф</span><span>от 270 ₽/час</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="zone zone--a reveal">
+        <div class="zone__media">
+          <span class="tag mono">Зона 03 · ретро</span>
+          <img src="img/zone-retro.jpg?v=20261221a" width="1280" height="960" loading="lazy" alt="Ретро-уголок: приставки Sega Mega Drive и NES-формата с геймпадами и картриджами">
+        </div>
+        <div class="zone__body">
+          <h3>Ретро-уголок</h3>
+          <p>Старые добрые приставки для тех, кто хочет вспомнить детство: Sega Mega Drive и NES-совместимая консоль, Ultimate Mortal Kombat 3 и старые бродилки. Тот самый ламповый вечер после катки в CS2.</p>
+          <ul class="spec-list">
+            <li><span>Приставки</span><span>Sega Mega Drive · NES</span></li>
+            <li><span>Хиты</span><span>Ultimate MK3 · бродилки</span></li>
+            <li><span>Экран</span><span>ЭЛТ-телевизор</span></li>
+            <li><span>Формат</span><span>для компании</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ЖЕЛЕЗО -->
+  <section id="kit" class="wrap section-pad">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">03</span><span class="label">/ железо</span></div>
+        <h2>Что под<br>капотом</h2>
+      </div>
+      <div><p class="desc">Каждый ПК в общем зале — на процессоре Intel Core i7-13620H, с 16 ГБ памяти DDR5 и видеокартой ASUS GeForce RTX 5060 в корпусе TUF GAMING. Периферия — Hyper. На PlayStation 5 оформлена подписка.</p></div>
+    </div>
+
+    <div class="rig reveal">
+      <div class="rig__head">
+        <span class="label">Зона</span>
+        <span class="label">Что внутри</span>
+        <span class="label rig__cell--sm">Формат</span>
+        <span class="label" style="text-align:right">Кол-во</span>
+      </div>
+
+      <div class="rig__row">
+        <div class="rig__name">Общий зал<small>зона 01</small></div>
+        <div class="rig__cell"><b>10 игровых ПК</b> · Intel Core i7-13620H · 16 ГБ DDR5 · ASUS GeForce RTX 5060 · корпус TUF GAMING · периферия Hyper</div>
+        <div class="rig__cell rig__cell--sm">пакеты 3 и 5 часов</div>
+        <div class="rig__price"><b>10</b><br><span style="color:var(--muted)">мест</span></div>
+      </div>
+      <div class="rig__row">
+        <div class="rig__name">Консольная зона<small>зона 02</small></div>
+        <div class="rig__cell"><b>PlayStation 5</b> · подписка · большой телевизор · мягкий диван</div>
+        <div class="rig__cell rig__cell--sm">до 5 человек</div>
+        <div class="rig__price"><b>1</b><br><span style="color:var(--muted)">консоль</span></div>
+      </div>
+      <div class="rig__row">
+        <div class="rig__name">Ретро-уголок<small>зона 03</small></div>
+        <div class="rig__cell"><b>Sega Mega Drive и NES-совместимая консоль</b> · Ultimate Mortal Kombat 3 · старые бродилки · ЭЛТ-телевизор</div>
+        <div class="rig__cell rig__cell--sm">для компании</div>
+        <div class="rig__price"><b>2+</b><br><span style="color:var(--muted)">приставки</span></div>
+      </div>
+      <div class="rig__row">
+        <div class="rig__name">Ресепшен<small>сервис</small></div>
+        <div class="rig__cell"><b>Кофемашина</b> · кофе за разумную цену · администраторы · туалет</div>
+        <div class="rig__cell rig__cell--sm">каждый день</div>
+        <div class="rig__price"><b>24/7</b><br><span style="color:var(--muted)">на связи</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦЕНЫ -->
+  <section id="prices" class="wrap section-pad">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">04</span><span class="label">/ прайс</span></div>
+        <h2>Прайс без<br>звёздочек</h2>
+      </div>
+      <div><p class="desc">Цены — из официального прайса клуба от 17 октября 2026 года. В будни и выходные по-разному, до и после 18:00 — тоже. Один человек — один пакет на одном ПК, на PlayStation 5 — не больше пяти человек.</p></div>
+    </div>
+
+    <div class="price-wrap">
+      <div class="price-table reveal">
+        <div class="price-group">
+          <div class="price-group__head">
+            <span class="label"><i>01</i> ПК · общий зал</span>
+            <span class="label">будни / выходные</span>
+          </div>
+          <div class="price-row">
+            <div><div class="name">Час игры</div><div class="note">будни: до 18:00 — 110 ₽ · после 18:00 — 130 ₽ · выходные: до 18:00 — 130 ₽ · после 18:00 — 140 ₽</div></div>
+            <div class="amount">110–140 ₽ <small>/час</small></div>
+          </div>
+          <div class="price-row">
+            <div><div class="name">Пакет 3 часа</div><div class="note">будни: до 18:00 — 280 ₽ · после 18:00 — 320 ₽ · выходные: до 18:00 — 320 ₽ · после 18:00 — 340 ₽</div></div>
+            <div class="amount">от 280 ₽</div>
+          </div>
+          <div class="price-row">
+            <div><div class="name">Пакет 5 часов</div><div class="note">будни: до 18:00 — 460 ₽ · после 18:00 — 520 ₽ · выходные: до 18:00 — 520 ₽ · после 18:00 — 560 ₽</div></div>
+            <div class="amount">от 460 ₽</div>
+          </div>
+        </div>
+
+        <div class="price-group">
+          <div class="price-group__head">
+            <span class="label"><i>02</i> PlayStation 5</span>
+            <span class="label">не более 5 человек</span>
+          </div>
+          <div class="price-row">
+            <div><div class="name">Час игры</div><div class="note">будни: до 18:00 — 270 ₽ · после 18:00 — 290 ₽ · выходные: до 18:00 — 290 ₽ · после 18:00 — 320 ₽</div></div>
+            <div class="amount">270–320 ₽ <small>/час</small></div>
+          </div>
+          <div class="price-row">
+            <div><div class="name">Пакет 3 часа</div><div class="note">будни: до 18:00 — 600 ₽ · после 18:00 — 650 ₽ · выходные: до 18:00 — 650 ₽ · после 18:00 — 670 ₽</div></div>
+            <div class="amount">от 600 ₽</div>
+          </div>
+        </div>
+
+        <div class="price-group">
+          <div class="price-group__head">
+            <span class="label"><i>03</i> Аренда всего клуба</span>
+            <span class="label">вся техника и зал</span>
+          </div>
+          <div class="price-row">
+            <div><div class="name">1 · 3 · 5 · 12 часов</div><div class="note">компания забирает клуб целиком: 1 час — 1 000 ₽ · 3 часа — 3 000 ₽ · 5 часов — 5 000 ₽ · 12 часов — 10 000 ₽</div></div>
+            <div class="amount">от 1 000 ₽</div>
+          </div>
+        </div>
+
+        <p class="price-note">Внимание: один человек — один пакет на одном ПК. На PlayStation 5 — не более пяти человек. Цены из официального прайса клуба от 17.10.2026; актуальность уточняйте у администратора.</p>
+      </div>
+
+      <aside class="pass reveal">
+        <div class="k">
+          <span class="label">абонемент · 55 часов</span>
+          <h3>Абонемент на месяц ПК</h3>
+          <div class="p">5 000 ₽ <small>/ месяц</small></div>
+          <ul>
+            <li>55 часов игры на ПК в общем зале</li>
+            <li>выходит примерно 91 ₽ за час</li>
+            <li>хватает на месяц регулярных каток</li>
+            <li>оформляется у администратора</li>
+          </ul>
+          <a class="btn btn--accent" href="#booking" style="width:100%;justify-content:center">Оформить в клубе</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ДВИЖ -->
+  <section id="promo" class="wrap section-pad">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">05</span><span class="label">/ движ</span></div>
+        <h2>Афиша<br>и движ</h2>
+      </div>
+      <div><p class="desc">В «ИнкубатоРе» не только катают: с декабря идёт набор в киберспортивную секцию, в октябре прошёл турнир по CS2, а с 20 ноября доступна GTA 6. Следите за анонсами в сообществе ВК.</p></div>
+    </div>
+
+    <div class="events reveal">
+      <a class="event" href="https://vk.ru/cyberinkubator" rel="noopener" target="_blank">
+        <div class="event__date"><b>CS2 · WoT</b>2 раза в неделю по 2 часа</div>
+        <div>
+          <div class="event__title">Киберспортивная секция</div>
+          <div class="event__meta"><span class="chip">с 7 декабря 2026</span><span class="chip">офлайн</span><span class="chip chip--hot">тренировки с наставником</span></div>
+        </div>
+        <div class="event__prize">набор открыт<b>запись в ВК</b></div>
+        <div class="event__go">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="event" href="https://vk.ru/cyberinkubator" rel="noopener" target="_blank">
+        <div class="event__date"><b>5 000 ₽</b>призовой фонд</div>
+        <div>
+          <div class="event__title">Турнир по CS2</div>
+          <div class="event__meta"><span class="chip">22 октября 2026</span><span class="chip">командный</span><span class="chip">чемпион — who is осы</span></div>
+        </div>
+        <div class="event__prize">уже прошёл<b>who is осы</b></div>
+        <div class="event__go">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="event" href="#booking">
+        <div class="event__date"><b>GTA 6</b>в клубе</div>
+        <div>
+          <div class="event__title">GTA 6 в «ИнкубатоРе»</div>
+          <div class="event__meta"><span class="chip">с 20 ноября 2026</span><span class="chip">10 ПК</span><span class="chip">PlayStation 5</span></div>
+        </div>
+        <div class="event__prize">доступна<b>уже сейчас</b></div>
+        <div class="event__go">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="event" href="#zones">
+        <div class="event__date"><b>Ретро</b>полка</div>
+        <div>
+          <div class="event__title">Ретро-приставки в зале</div>
+          <div class="event__meta"><span class="chip">с 26 октября 2026</span><span class="chip">Sega Mega Drive</span><span class="chip">Ultimate MK3</span></div>
+        </div>
+        <div class="event__prize">ламповый вечер<b>в клубе</b></div>
+        <div class="event__go">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- СВЯЗЬ -->
+  <section id="booking" class="wrap section-pad booking">
+    <div class="reveal">
+      <span class="label"><span class="idx-num">06 / </span>связь</span>
+      <div class="booking__big" style="margin-top:22px">Пора <span class="out">вылупляться</span></div>
+    </div>
+    <div class="booking__row">
+      <div class="booking__contacts reveal">
+        <div class="line"><span>Адрес</span><span>Киселёвск, ул. 50 лет города, 29а · здание библиотеки, вход в подвал</span></div>
+        <div class="line"><span>Часы</span><span>круглосуточно, 24/7</span></div>
+        <div class="line"><span>Бронь</span><span>+7 951 580-66-14 · Антон</span></div>
+        <div class="line"><span>Администратор</span><span>+7 951 183-72-48</span></div>
+        <div class="line"><span>Сообщество</span><span>vk.ru/cyberinkubator</span></div>
+        <div class="booking__cta">
+          <a class="btn btn--accent" href="tel:+79515806614">Позвонить
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+          </a>
+          <a class="btn" href="https://vk.ru/cyberinkubator" rel="noopener" target="_blank">Написать в ВК</a>
+        </div>
+      </div>
+      <p class="reveal" style="color:rgba(244,236,232,.82)">Компаниям от четырёх человек в ночное время нужно предварительное бронирование — позвоните или напишите в ВК, и мы подготовим места. Вход в клуб ведёт в подвал здания библиотеки: если сомневаетесь, как его найти, звоните, подскажем.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <div class="footer__grid">
+    <div><div class="footer__brand">ИнкубатоР<span class="accent">.</span></div><p class="footer__tagline label">Киселёвск · ул. 50 лет города, 29а · 24/7</p></div>
+    <div>
+      <h4>Клуб</h4>
+      <ul><li><a href="#zones">Зоны</a></li><li><a href="#kit">Железо</a></li><li><a href="#prices">Цены</a></li><li><a href="#promo">Движ</a></li></ul>
+    </div>
+    <div>
+      <h4>Гостям</h4>
+      <ul><li><a href="#prices">Абонемент</a></li><li><a href="#promo">Киберспорт-секция</a></li><li><a href="#prices">Аренда клуба</a></li><li><a href="#booking">Бронирование</a></li></ul>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <ul>
+        <li><a href="tel:+79515806614">+7 951 580-66-14</a></li>
+        <li><a href="tel:+79511837248">+7 951 183-72-48</a></li>
+        <li><a href="https://vk.ru/cyberinkubator" rel="noopener" target="_blank">Сообщество в ВК</a></li>
+        <li><a href="https://yandex.ru/maps/?text=Киселёвск, улица 50 лет города, 29а" rel="noopener" target="_blank">Киселёвск, ул. 50 лет города, 29а</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__mapwrap reveal">
+    <div class="footer__maphead">
+      <span class="label">координаты входа · Киселёвск, ул. 50 лет города, 29а · здание библиотеки, вход в подвал</span>
+      <a class="footer__maplink mono" href="https://yandex.ru/maps/?text=Киселёвск, улица 50 лет города, 29а" rel="noopener" target="_blank">открыть в Яндекс.Картах →</a>
+    </div>
+    <div class="footer__map">
+      <div id="clubMap" class="footer__map-canvas" role="application"
+           aria-label="Карта: киберклуб «ИнкубатоР», Киселёвск, улица 50 лет города, 29а"></div>
+      <noscript><a class="footer__mapfallback" href="https://www.openstreetmap.org/?mlat=53.998241&amp;mlon=86.552107#map=17/53.998241/86.552107" rel="noopener" target="_blank">Открыть карту в OpenStreetMap →</a></noscript>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© <span data-year>2026</span> Киберклуб «ИнкубатоР» · Киселёвск</span>
+    <span>Пора вылупляться.</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js?v=20261221a"></script>
+<script src="hero.js?v=20261221a"></script>
+</body>
+</html>
