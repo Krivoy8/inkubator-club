@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=20261221b">
+<link rel="stylesheet" href="styles.css?v=20261221c">
 <script>document.documentElement.className += " js";</script>
 <noscript><style>.anim{opacity:1!important;transform:none!important}.intro{display:none!important}body.intro-lock{overflow:auto!important}</style></noscript>
 </head>
@@ -45,12 +45,13 @@
       <a href="#zones">Зоны</a>
       <a href="#kit">Железо</a>
       <a href="#prices">Цены</a>
-      <a href="#promo">Движ</a>
+      <a href="#bron">Бронь</a>
+      <a href="#tournament">Турниры</a>
       <a href="#booking">Связь</a>
     </nav>
     <div class="head-right">
       <span class="live" id="live"><i></i><b data-live>Открыто</b></span>
-      <a class="btn btn--accent" href="#booking">Забронировать
+      <a class="btn btn--accent" href="#bron">Забронировать
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
       </a>
       <button class="menu-btn" id="menuOpen" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
@@ -71,8 +72,10 @@
     <a href="#zones"><span class="label">02</span>Зоны</a>
     <a href="#kit"><span class="label">03</span>Железо</a>
     <a href="#prices"><span class="label">04</span>Цены</a>
-    <a href="#promo"><span class="label">05</span>Движ</a>
-    <a href="#booking"><span class="label">06</span>Связь</a>
+    <a href="#bron"><span class="label">05</span>Бронь</a>
+    <a href="#promo"><span class="label">06</span>Движ</a>
+    <a href="#tournament"><span class="label">07</span>Турниры</a>
+    <a href="#booking"><span class="label">08</span>Связь</a>
   </nav>
 
   <div class="menu__info">
@@ -89,7 +92,7 @@
     </div>
   </div>
 
-  <a class="btn btn--accent menu__cta" href="#booking">Забронировать
+  <a class="btn btn--accent menu__cta" href="#bron">Забронировать
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
   </a>
 </div>
@@ -193,7 +196,7 @@
       <article class="zone zone--a reveal">
         <div class="zone__media">
           <span class="tag mono">Зона 01 · ПК</span>
-          <img src="img/zone-hall.jpg?v=20261221b" width="1280" height="960" loading="lazy" alt="Общий зал киберклуба «ИнкубатоР»: ряд игровых ПК с RGB-подсветкой">
+          <img src="img/zone-hall.jpg?v=20261221c" width="1280" height="960" loading="lazy" alt="Общий зал киберклуба «ИнкубатоР»: ряд игровых ПК с RGB-подсветкой">
         </div>
         <div class="zone__body">
           <h3>Общий зал</h3>
@@ -210,7 +213,7 @@
       <article class="zone zone--b reveal">
         <div class="zone__media">
           <span class="tag mono">Зона 02 · PS5</span>
-          <img src="img/zone-ps5.jpg?v=20261221b" width="1280" height="960" loading="lazy" alt="Консольная зона: телевизор с PlayStation 5 и мягкий диван для компании">
+          <img src="img/zone-ps5.jpg?v=20261221c" width="1280" height="960" loading="lazy" alt="Консольная зона: телевизор с PlayStation 5 и мягкий диван для компании">
         </div>
         <div class="zone__body">
           <h3>Консольная зона</h3>
@@ -227,7 +230,7 @@
       <article class="zone zone--a reveal">
         <div class="zone__media">
           <span class="tag mono">Зона 03 · ретро</span>
-          <img src="img/zone-retro.jpg?v=20261221b" width="1280" height="960" loading="lazy" alt="Ретро-уголок: приставки Sega Mega Drive и NES-формата с геймпадами и картриджами">
+          <img src="img/zone-retro.jpg?v=20261221c" width="1280" height="960" loading="lazy" alt="Ретро-уголок: приставки Sega Mega Drive и NES-формата с геймпадами и картриджами">
         </div>
         <div class="zone__body">
           <h3>Ретро-уголок</h3>
@@ -365,11 +368,215 @@
     </div>
   </section>
 
+  <!-- БРОНЬ: схема зала и заявка на игру -->
+  <section id="bron" class="wrap section-pad bron">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">05</span><span class="label">/ бронь</span></div>
+        <h2>Схема зала<br>и бронь</h2>
+      </div>
+      <div><p class="desc">Выберите день: на схеме видно, какие ПК, PS5 и ретро-приставки свободны, а какие заняты и до скольких. Заявка сразу появляется в расписании как «ваша», а подтвердить её можно в ВК или по телефону.</p></div>
+    </div>
+
+    <div class="bron__bar reveal">
+      <div class="datebox" aria-label="Дата на схеме">
+        <button type="button" class="datebox__btn" id="bronPrev" aria-label="Предыдущий день">←</button>
+        <label class="datebox__field" for="bronDate">
+          <span class="label">дата</span>
+          <input type="date" id="bronDate" aria-label="Дата на схеме">
+        </label>
+        <button type="button" class="datebox__btn" id="bronNext" aria-label="Следующий день">→</button>
+      </div>
+      <div class="zonetabs" role="group" aria-label="Выбрать зону для заявки">
+        <button type="button" class="ztab is-active" data-zone="hall" aria-pressed="true">ПК <b>10</b></button>
+        <button type="button" class="ztab" data-zone="ps5" aria-pressed="false">PS5 <b>1</b></button>
+        <button type="button" class="ztab" data-zone="retro" aria-pressed="false">Ретро <b>2</b></button>
+      </div>
+      <span class="bron__demo label"><i></i>демо-занятость + ваши заявки</span>
+    </div>
+
+    <div class="bron__grid">
+      <div class="bron__left">
+        <div class="hallmap reveal" id="hallMap" data-zone="hall" role="group" aria-label="Схема зала: занятость мест на выбранный день">
+          <div class="hallmap__top">
+            <div>
+              <span class="label accent">схема зала</span>
+              <h3 id="hallMapTitle">Общий зал · 10 ПК</h3>
+            </div>
+            <div class="legend" aria-label="Обозначения на схеме">
+              <span><i class="lg lg--free"></i>свободно</span>
+              <span><i class="lg lg--busy"></i>занято</span>
+              <span><i class="lg lg--mine"></i>ваша заявка</span>
+            </div>
+          </div>
+
+          <div class="hallmap__plan">
+            <div class="hz hz--hall is-active" data-zone="hall">
+              <div class="hz__head"><span class="label">01 · общий зал</span><b>10 ПК · RTX 5060</b></div>
+              <div class="seats seats--hall">
+                <button type="button" class="seat" data-zone="hall" data-seat="pc-1" aria-pressed="false">
+                  <span class="seat__top"><span class="seat__id">ПК 01</span><i class="seat__dot" aria-hidden="true"></i></span>
+                  <span class="seat__monitor" aria-hidden="true"></span>
+                  <span class="seat__st">свободен</span>
+                </button>
+                <button type="button" class="seat" data-zone="hall" data-seat="pc-2" aria-pressed="false">
+                  <span class="seat__top"><span class="seat__id">ПК 02</span><i class="seat__dot" aria-hidden="true"></i></span>
+                  <span class="seat__monitor" aria-hidden="true"></span>
+                  <span class="seat__st">свободен</span>
+                </button>
+                <button type="button" class="seat" data-zone="hall" data-seat="pc-3" aria-pressed="false">
+                  <span class="seat__top"><span class="seat__id">ПК 03</span><i class="seat__dot" aria-hidden="true"></i></span>
+                  <span class="seat__monitor" aria-hidden="true"></span>
+                  <span class="seat__st">свободен</span>
+                </button>
+                <button type="button" class="seat" data-zone="hall" data-seat="pc-4" aria-pressed="false">
+                  <span class="seat__top"><span class="seat__id">ПК 04</span><i class="seat__dot" aria-hidden="true"></i></span>
+                  <span class="seat__monitor" aria-hidden="true"></span>
+                  <span class="seat__st">свободен</span>
+                </button>
+                <button type="button" class="seat" data-zone="hall" data-seat="pc-5" aria-pressed="false">
+                  <span class="seat__top"><span class="seat__id">ПК 05</span><i class="seat__dot" aria-hidden="true"></i></span>
+                  <span class="seat__monitor" aria-hidden="true"></span>
+                  <span class="seat__st">свободен</span>
+                </button>
+                <button type="button" class="seat" data-zone="hall" data-seat="pc-6" aria-pressed="false">
+                  <span class="seat__top"><span class="seat__id">ПК 06</span><i class="seat__dot" aria-hidden="true"></i></span>
+                  <span class="seat__monitor" aria-hidden="true"></span>
+                  <span class="seat__st">свободен</span>
+                </button>
+                <button type="button" class="seat" data-zone="hall" data-seat="pc-7" aria-pressed="false">
+                  <span class="seat__top"><span class="seat__id">ПК 07</span><i class="seat__dot" aria-hidden="true"></i></span>
+                  <span class="seat__monitor" aria-hidden="true"></span>
+                  <span class="seat__st">свободен</span>
+                </button>
+                <button type="button" class="seat" data-zone="hall" data-seat="pc-8" aria-pressed="false">
+                  <span class="seat__top"><span class="seat__id">ПК 08</span><i class="seat__dot" aria-hidden="true"></i></span>
+                  <span class="seat__monitor" aria-hidden="true"></span>
+                  <span class="seat__st">свободен</span>
+                </button>
+                <button type="button" class="seat" data-zone="hall" data-seat="pc-9" aria-pressed="false">
+                  <span class="seat__top"><span class="seat__id">ПК 09</span><i class="seat__dot" aria-hidden="true"></i></span>
+                  <span class="seat__monitor" aria-hidden="true"></span>
+                  <span class="seat__st">свободен</span>
+                </button>
+                <button type="button" class="seat" data-zone="hall" data-seat="pc-10" aria-pressed="false">
+                  <span class="seat__top"><span class="seat__id">ПК 10</span><i class="seat__dot" aria-hidden="true"></i></span>
+                  <span class="seat__monitor" aria-hidden="true"></span>
+                  <span class="seat__st">свободен</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hallmap__col">
+              <div class="hz hz--ps5" data-zone="ps5">
+                <div class="hz__head"><span class="label">02 · консольная</span><b>до 5 человек</b></div>
+                <div class="ps5-scene">
+                  <div class="ps5-tv" aria-hidden="true"><i></i></div>
+                  <button type="button" class="seat seat--ps5" data-zone="ps5" data-seat="ps5" aria-pressed="false">
+                    <span class="seat__top"><span class="seat__id">PS5</span><i class="seat__dot" aria-hidden="true"></i></span>
+                    <span class="seat__unit">PlayStation 5</span>
+                    <span class="seat__st">свободно</span>
+                  </button>
+                  <div class="ps5-sofa" aria-hidden="true"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+
+              <div class="hz hz--retro" data-zone="retro">
+                <div class="hz__head"><span class="label">03 · ретро</span><b>ЭЛТ-телевизор</b></div>
+                <div class="seats seats--retro">
+                  <button type="button" class="seat seat--retro" data-zone="retro" data-seat="retro-sega" aria-pressed="false">
+                    <span class="seat__top"><span class="seat__id">Sega</span><i class="seat__dot" aria-hidden="true"></i></span>
+                    <span class="seat__unit">Mega Drive</span>
+                    <span class="seat__st">свободна</span>
+                  </button>
+                  <button type="button" class="seat seat--retro" data-zone="retro" data-seat="retro-nes" aria-pressed="false">
+                    <span class="seat__top"><span class="seat__id">NES</span><i class="seat__dot" aria-hidden="true"></i></span>
+                    <span class="seat__unit">NES-формат</span>
+                    <span class="seat__st">свободна</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hallmap__foot">
+            <span class="hallmap__rec"><i></i>ресепшен · кофемашина · вход из подвала</span>
+            <span>нажмите на место — покажем его расписание</span>
+          </div>
+        </div>
+
+        <div class="seatinfo reveal" id="seatInfo" aria-live="polite"></div>
+      </div>
+
+      <div class="bookcard reveal">
+        <form class="form" id="playForm" novalidate>
+          <div class="form__head">
+            <div><span class="label accent">заявка на игру</span><h3>Занять место</h3></div>
+            <span class="mono form__mark">24/7</span>
+          </div>
+          <div class="formgrid">
+            <label class="field field--full"><span class="label">Зона</span>
+              <select id="playZone" name="zone">
+                <option value="hall">Общий зал · 10 ПК</option>
+                <option value="ps5">Консольная зона · PS5</option>
+                <option value="retro">Ретро-уголок · 2 приставки</option>
+                <option value="club">Весь клуб · аренда</option>
+              </select>
+            </label>
+            <label class="field"><span class="label">Место</span>
+              <select id="playSeat" name="seat"></select>
+            </label>
+            <label class="field"><span class="label">Сколько</span>
+              <select id="playDur" name="duration"></select>
+            </label>
+            <label class="field"><span class="label">Дата</span>
+              <input type="date" id="playDate" name="date" required>
+            </label>
+            <label class="field"><span class="label">Начало</span>
+              <input type="time" id="playStart" name="start" required step="1800" min="00:00" max="23:30">
+            </label>
+            <label class="field field--full"><span class="label">Имя</span>
+              <input type="text" id="playName" name="name" autocomplete="name" placeholder="Как к вам обращаться" required minlength="2" maxlength="60">
+            </label>
+            <label class="field field--full"><span class="label">Телефон или ВК</span>
+              <input type="text" id="playContact" name="contact" autocomplete="tel" placeholder="+7 … или ссылка на профиль" required minlength="4" maxlength="120">
+            </label>
+            <label class="field field--full"><span class="label">Комментарий <i>необязательно</i></span>
+              <textarea id="playNote" name="note" rows="2" maxlength="240" placeholder="Сколько вас человек, нужна ли помощь с настройками"></textarea>
+            </label>
+          </div>
+          <div class="estimate" id="playEstimate" aria-live="polite"></div>
+          <label class="check"><input type="checkbox" id="playConsent" required><span>Согласен на обработку контактов, чтобы администратор ответил по заявке</span></label>
+          <p class="form__err" id="playError" role="alert" hidden></p>
+          <button class="btn btn--accent form__submit" type="submit">Оставить заявку
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form__hint">Заявка сохраняется в расписании этого браузера. Чтобы подтвердить бронь, отправьте её в ВК или позвоните: <a href="tel:+79515806614">+7 951 580-66-14</a>.</p>
+        </form>
+
+        <div class="formdone" id="playDone" tabindex="-1" hidden>
+          <div class="formdone__top"><span class="label accent">заявка на игру</span><span class="formdone__code" id="playDoneCode"></span></div>
+          <h3 class="formdone__title" id="playDoneTitle"></h3>
+          <p class="formdone__summary" id="playDoneSummary"></p>
+          <div class="formdone__actions">
+            <a class="btn btn--accent" id="playVk" href="https://vk.ru/write-238949330" target="_blank" rel="noopener">Открыть чат ВК
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+            </a>
+            <button class="btn" type="button" id="playCopy">Скопировать текст</button>
+            <a class="btn" href="tel:+79515806614">Позвонить</a>
+          </div>
+          <p class="formdone__note">Заявка уже отмечена на схеме как «ваша», но это ещё не подтверждённая бронь. Администратор подтвердит место, когда вы отправите текст в ВК или позвоните.</p>
+          <button class="formdone__again" type="button" id="playAgain">Оставить ещё одну заявку →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ДВИЖ -->
   <section id="promo" class="wrap section-pad">
     <div class="shead reveal">
       <div>
-        <div class="idx"><span class="label">05</span><span class="label">/ движ</span></div>
+        <div class="idx"><span class="label">06</span><span class="label">/ движ</span></div>
         <h2>Афиша<br>и движ</h2>
       </div>
       <div><p class="desc">В «ИнкубатоРе» не только катают: с декабря идёт набор в киберспортивную секцию, в октябре прошёл турнир по CS2, а с 20 ноября доступна GTA 6. Следите за анонсами в сообществе ВК.</p></div>
@@ -400,7 +607,7 @@
         </div>
       </a>
 
-      <a class="event" href="#booking">
+      <a class="event" href="#bron">
         <div class="event__date"><b>GTA 6</b>в клубе</div>
         <div>
           <div class="event__title">GTA 6 в «ИнкубатоРе»</div>
@@ -426,10 +633,105 @@
     </div>
   </section>
 
+  <!-- ТУРНИРЫ -->
+  <section id="tournament" class="wrap section-pad">
+    <div class="shead reveal">
+      <div>
+        <div class="idx"><span class="label">07</span><span class="label">/ турниры</span></div>
+        <h2>Заявка<br>на турнир</h2>
+      </div>
+      <div><p class="desc">Турнирная заявка — отдельная: она не бронирует место и не занимает время на схеме зала. Расскажите о команде, и администратор напишет, когда откроется регистрация на следующий турнир, или подскажет, как попасть в киберспортивную секцию.</p></div>
+    </div>
+
+    <div class="cup reveal">
+      <div class="cup__intro">
+        <span class="label accent">сетка · формат · состав</span>
+        <h3>Собери<br>команду</h3>
+        <p>В клубе уже прошёл турнир по CS2 с призовым фондом 5 000 ₽ — победила команда who is осы. Сейчас идёт набор в киберспортивную секцию по CS2 и World of Tanks: тренировки с наставником два раза в неделю по два часа офлайн.</p>
+        <div class="cup__facts">
+          <div><span class="label">Секция</span><b>CS2 · World of Tanks</b><small>2 раза в неделю · 2 часа · офлайн</small></div>
+          <div><span class="label">Прошлый турнир</span><b>CS2 · приз 5 000 ₽</b><small>22.10.2026 · чемпион who is осы</small></div>
+        </div>
+        <svg class="cup__tree" viewBox="0 0 320 124" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M2 12h40v30h34M2 50h40M2 112h40V82h34M2 70h40"/>
+          <path d="M2 12v100"/>
+          <path d="M76 27h28v25h26M76 95h28V70h26M76 70h28"/>
+          <path d="M130 52h28M158 52h20"/>
+          <circle cx="183" cy="52" r="4" fill="currentColor" stroke="none"/>
+          <path d="M192 52h32"/>
+          <rect x="224" y="40" width="64" height="24" rx="3"/>
+          <path d="M236 52h40"/>
+        </svg>
+        <span class="cup__treecap label">сетка · команда · капитан</span>
+      </div>
+
+      <div class="cup__card">
+        <form class="form" id="cupForm" novalidate>
+          <div class="form__head">
+            <div><span class="label accent">отдельная форма</span><h3>Хочу на турнир</h3></div>
+            <span class="mono cup__tag">{ team }</span>
+          </div>
+          <div class="formgrid">
+            <label class="field"><span class="label">Что интересует</span>
+              <select id="cupType" name="type">
+                <option value="Турнир">Турнир · хочу участвовать</option>
+                <option value="Киберспорт-секция">Киберспорт-секция · тренировки</option>
+                <option value="И турнир, и секция">И турнир, и секция</option>
+              </select>
+            </label>
+            <label class="field"><span class="label">Дисциплина</span>
+              <select id="cupGame" name="game">
+                <option value="CS2">CS2</option>
+                <option value="World of Tanks">World of Tanks</option>
+                <option value="Другая игра">Другая игра</option>
+              </select>
+            </label>
+            <label class="field"><span class="label">Команда или ник</span>
+              <input type="text" id="cupTeam" name="team" required minlength="2" maxlength="80" placeholder="who is осы">
+            </label>
+            <label class="field"><span class="label">Капитан</span>
+              <input type="text" id="cupName" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="Имя">
+            </label>
+            <label class="field"><span class="label">Телефон или ВК</span>
+              <input type="text" id="cupContact" name="contact" autocomplete="tel" required minlength="4" maxlength="120" placeholder="+7 … или ссылка на профиль">
+            </label>
+            <label class="field"><span class="label">Состав <i>необязательно</i></span>
+              <input type="text" id="cupRoster" name="roster" maxlength="160" placeholder="Ники игроков через запятую">
+            </label>
+            <label class="field field--full"><span class="label">Комментарий <i>необязательно</i></span>
+              <textarea id="cupNote" name="note" rows="2" maxlength="240" placeholder="Когда удобно играть, есть ли опыт турниров"></textarea>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" id="cupConsent" required><span>Согласен на обработку контактов, чтобы администратор ответил по заявке</span></label>
+          <p class="form__err" id="cupError" role="alert" hidden></p>
+          <button class="btn btn--accent form__submit" type="submit">Записаться на турнир
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form__hint">Заявка сохранится в этом браузере. Отправьте её в ВК или позвоните администратору — <a href="tel:+79511837248">+7 951 183-72-48</a>, чтобы вас взяли в список.</p>
+        </form>
+
+        <div class="formdone" id="cupDone" tabindex="-1" hidden>
+          <div class="formdone__top"><span class="label accent">заявка на турнир</span><span class="formdone__code" id="cupDoneCode"></span></div>
+          <h3 class="formdone__title" id="cupDoneTitle"></h3>
+          <p class="formdone__summary" id="cupDoneSummary"></p>
+          <div class="formdone__actions">
+            <a class="btn btn--accent" id="cupVk" href="https://vk.ru/write-238949330" target="_blank" rel="noopener">Открыть чат ВК
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>
+            </a>
+            <button class="btn" type="button" id="cupCopy">Скопировать текст</button>
+            <a class="btn" href="tel:+79511837248">Позвонить</a>
+          </div>
+          <p class="formdone__note">Заявка сохранена в браузере, но ещё не отправлена. Чтобы администратор увидел её, отправьте текст в ВК или позвоните.</p>
+          <button class="formdone__again" type="button" id="cupAgain">Оставить ещё одну заявку →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- СВЯЗЬ -->
   <section id="booking" class="wrap section-pad booking">
     <div class="reveal">
-      <span class="label"><span class="idx-num">06 / </span>связь</span>
+      <span class="label"><span class="idx-num">08 / </span>связь</span>
       <div class="booking__big" style="margin-top:22px">Ждём <span class="out">в клубе</span></div>
     </div>
     <div class="booking__row">
@@ -460,7 +762,7 @@
     </div>
     <div>
       <h4>Гостям</h4>
-      <ul><li><a href="#prices">Абонемент</a></li><li><a href="#promo">Киберспорт-секция</a></li><li><a href="#prices">Аренда клуба</a></li><li><a href="#booking">Бронирование</a></li></ul>
+      <ul><li><a href="#prices">Абонемент</a></li><li><a href="#bron">Бронирование</a></li><li><a href="#bron">Аренда клуба</a></li><li><a href="#tournament">Турнирная заявка</a></li></ul>
     </div>
     <div>
       <h4>Контакты</h4>
@@ -491,8 +793,11 @@
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="script.js?v=20261221b"></script>
-<script src="hero.js?v=20261221b"></script>
+<script src="booking.js?v=20261221c"></script>
+<script src="script.js?v=20261221c"></script>
+<script src="hero.js?v=20261221c"></script>
 </body>
 </html>
