@@ -474,7 +474,7 @@ body.loaded .anim { opacity: 1; transform: none; }
   background:
     radial-gradient(85% 75% at 50% 46%, rgba(7, 6, 6, 0) 34%, rgba(7, 6, 6, 0.5) 80%, rgba(7, 6, 6, 0.94) 100%),
     linear-gradient(180deg, rgba(7, 6, 6, 0.34) 0%, rgba(7, 6, 6, 0.06) 30%, rgba(7, 6, 6, 0.14) 66%, rgba(7, 6, 6, 0.6) 100%),
-    url("img/hall-panorama.jpg?v=20261221a") 50% 48% / cover no-repeat,
+    url("img/hall-panorama.jpg?v=20261221b") 50% 48% / cover no-repeat,
     #0b0707;
   filter: saturate(1.04) contrast(1.04) brightness(0.92);
   transform: scale(calc(1.1 - var(--open) * 0.1));
@@ -604,7 +604,6 @@ body.loaded .anim { opacity: 1; transform: none; }
   opacity: 0; pointer-events: none; mix-blend-mode: screen; z-index: 2;
 }
 .glitch-play .hero__scan { animation: gScan 1s linear 0.05s both; }
-.glitch-play .hero__sub { animation: gSub 1s steps(2, end) 0.05s both; }
 
 @keyframes gJitter {
   0%,100% { transform: none; filter: none; }
@@ -653,14 +652,6 @@ body.loaded .anim { opacity: 1; transform: none; }
   10% { opacity:.9; }
   60% { opacity:.35; }
   100% { top:110%; opacity:0; }
-}
-@keyframes gSub {
-  0%,100% { transform:none; text-shadow:none; filter:none; }
-  26% { transform:translate(2px,0); text-shadow:-2px 0 rgba(255,59,47,.55); }
-  28% { transform:translate(-1px,0); text-shadow:2px 0 rgba(255,59,47,.35); }
-  30% { transform:none; text-shadow:none; }
-  58% { transform:translate(-1px,0); text-shadow:2px 0 rgba(255,59,47,.3); }
-  60% { transform:none; text-shadow:none; }
 }
 .hero__word-in {
   display: flex;
@@ -836,7 +827,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
     clip-path: none;
     background:
       linear-gradient(180deg, rgba(7, 6, 6, 0.3) 0%, rgba(7, 6, 6, 0) 30%, rgba(7, 6, 6, 0.1) 70%, rgba(7, 6, 6, 0.5) 100%),
-      url("img/hall-portrait.jpg?v=20261221a") 50% 36% / cover no-repeat,
+      url("img/hall-portrait.jpg?v=20261221b") 50% 36% / cover no-repeat,
       #0b0707;
   }
   .hero__photo::after { display: none; }
@@ -1263,7 +1254,7 @@ body.loaded .hero__center { animation: heroIn 1s var(--ease) 0.12s both; }
   border-radius: 50%;
   background:
     linear-gradient(180deg, rgba(7, 6, 6, 0.12), rgba(7, 6, 6, 0.42)),
-    url("img/booking-reception.jpg?v=20261221a") 50% 46% / cover no-repeat,
+    url("img/booking-reception.jpg?v=20261221b") 50% 46% / cover no-repeat,
     var(--surface);
   filter: saturate(1.02) contrast(1.03) brightness(0.94);
   box-shadow: 0 0 0 28px rgba(7, 6, 6, 0.55), 0 0 110px rgba(255, 59, 47, 0.16), inset 0 0 70px rgba(7, 6, 6, 0.5);
